@@ -23,7 +23,7 @@ if ($result && $result->num_rows > 0) {
             ]
         ]);
     } else {
-        echo json_encode(["mensagem" => "Senha incorreta"]);
+        echo json_encode(["mensagem" => "Senha errada"]);
     }
 } else {
     echo json_encode(["mensagem" => "Usuário não encontrado"]);

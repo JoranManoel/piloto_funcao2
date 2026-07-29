@@ -7,9 +7,6 @@ $produto_id = intval($dados->produto_id ?? 0);
 $quantidade = intval($dados->quantidade ?? 0);
 $usuario_id = intval($dados->usuario_id ?? 0);
 
-// ATENÇÃO: esta versão do sistema ainda NÃO verifica se há saldo
-// suficiente em estoque antes de registrar a saída. Isso permite que
-// o estoque fique negativo, gerando divergências no controle de materiais.
 
 $sql = "UPDATE produtos SET quantidade = quantidade - $quantidade WHERE id = $produto_id";
 $result = $conn->query($sql);

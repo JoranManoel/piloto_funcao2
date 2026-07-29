@@ -11,8 +11,8 @@ $sql = "UPDATE produtos SET nome='$nome', categoria='$categoria' WHERE id=$id";
 $result = $conn->query($sql);
 
 if ($result) {
-    echo json_encode(["mensagem" => "Produto atualizado com sucesso"]);
+    echo json_encode(["mensagem" => "Produto atualizado sucesso"]);
 } else {
-    echo json_encode(["mensagem" => "Erro ao atualizar produto"]);
+    echo json_encode(["mensagem" => "Erro ao atualizar"]);
 }
 ?>

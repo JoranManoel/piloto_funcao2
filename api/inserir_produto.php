@@ -11,8 +11,8 @@ $sql = "INSERT INTO produtos (nome, categoria, quantidade) VALUES ('$nome', '$ca
 $result = $conn->query($sql);
 
 if ($result) {
-    echo json_encode(["mensagem" => "Produto cadastrado com sucesso"]);
+    echo json_encode(["mensagem" => "Produto cadastrado feito com sucesso"]);
 } else {
-    echo json_encode(["mensagem" => "Erro ao cadastrar produto"]);
+    echo json_encode(["mensagem" => "Erro ao cadastrar produto tente novamente"]);
 }
 ?>
