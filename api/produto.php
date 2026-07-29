@@ -1,4 +1,4 @@
-<?php
+git<?php
 include "../config/conexao.php";
 
 $id = intval($_GET['id'] ?? 0);

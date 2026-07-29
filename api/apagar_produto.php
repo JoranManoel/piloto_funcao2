@@ -3,7 +3,7 @@ header('Content-Type: application/json');
 session_start();
 include "../config/conexao.php";
 
-// Valida se o perfil logado é administrador
+
 if (!isset($_SESSION['perfil']) || $_SESSION['perfil'] !== 'administrador') {
     http_response_code(403);
     echo json_encode(["erro" => "Acesso negado: apenas administradores podem excluir produtos."]);
