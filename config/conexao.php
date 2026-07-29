@@ -1,17 +1,12 @@
 <?php
-$conn = new mysqli(
-    "localhost",
-    "root",
-    "",
-    "almoxarifado, 3307"
-);
---
-if ($conn->connect_error) {
-    http_response_code(500);
-    echo json_encode(["mensagem" => "Erro de conexão: " . $conn->connect_error]);
-    exit;
-}
+$host = "localhost";
+$usuario = "root";
+$senha = "";
+$banco = "almoxarifado, 3307";
 
-header("Content-Type: application/json");
+$conn = new mysqli($host, $usuario, $senha, $banco);
+
+if ($conn->connect_error) {
+    die(json_encode(["erro" => "Falha na conexão: " . $conn->connect_error]));
+}
 ?>
-777

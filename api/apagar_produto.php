@@ -1,33 +1,27 @@
 <?php
+header('Content-Type: application/json');
 session_start();
-include 'config/database.php'; // Usa a conexão $conn com mysqli
+include "../config/conexao.php";
 
-
+// Valida se o perfil logado é administrador
 if (!isset($_SESSION['perfil']) || $_SESSION['perfil'] !== 'administrador') {
     http_response_code(403);
-    die(json_encode(["erro" => "Acesso negado: apenas administradores podem excluir produtos."]));
+    echo json_encode(["erro" => "Acesso negado: apenas administradores podem excluir produtos."]);
+    exit;
 }
 
-$id = $_GET['id'] ?? null;
+$id = intval($_GET['id'] ?? 0);
 
-if ($id) {
-    
-    $stmt = $conn->prepare("DELETE FROM produtos WHERE id = ?");
-    
-    
-    $stmt->bind_param("i", $id);
-    
-    
-    if ($stmt->execute()) {
-        echo json_encode(["sucesso" => "Produto excluído com sucesso."]);
+if ($id > 0) {
+    $sql = "DELETE FROM produtos WHERE id = $id";
+    if ($conn->query($sql)) {
+        echo json_encode(["mensagem" => "Produto excluído com sucesso."]);
     } else {
         http_response_code(500);
-        echo json_encode(["erro" => "Erro ao excluir produto: " . $stmt->error]);
+        echo json_encode(["erro" => "Erro ao excluir produto do banco de dados."]);
     }
-
-    $stmt->close();
 } else {
     http_response_code(400);
-    echo json_encode(["erro" => "ID do produto não informado."]);
+    echo json_encode(["erro" => "ID do produto inválido."]);
 }
 ?>
